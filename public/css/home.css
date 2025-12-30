@@ -1,0 +1,640 @@
+:root {
+    --orange-primary: #e65c00;
+    --orange-light: #f9d423;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+.hero-container {
+    background: radial-gradient(circle, #ff8c00 0%, #e65c00 100%);
+    position: relative;
+    overflow: hidden;
+
+    height: 780px;
+}
+
+
+
+/* Hero Content Styling */
+.hero-main {
+
+
+    height: 635px;
+
+        padding: 45px;
+
+    position: absolute; /* Menumpuk semua slide di satu titik */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.hero-main.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Memperbaiki posisi tombol slider agar tidak bergeser */
+.slider-controls {
+    position: absolute;
+    bottom: 45px;
+    right: 45px;
+    z-index: 99;
+    display: flex;
+    gap: 10px;
+}
+
+.slider-controls button {
+    pointer-events: auto;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.prev { background: white; color: black; }
+.next { background: black; color: white; }
+.slider-controls button:hover { transform: scale(1.1); }
+
+.bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scaleY(1.4); 
+    font-family: 'Oswald', sans-serif;
+    font-size: 238px;
+    color: white;
+    opacity: 1;
+    white-space: nowrap;
+    z-index: 1;
+    transform-origin: center;
+}
+
+.bottle-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-15deg);
+    z-index: 3;
+    filter: drop-shadow(20px 20px 30px rgba(0,0,0,0.3));
+}
+
+.bottle-img {
+    height: 550px;
+}
+
+/* Update Animasi BG-TEXT (Tetap menjaga posisi tengah) */
+@keyframes slideFromLeft {
+    0% {
+        /* Gabungkan posisi tengah (-50%) dengan posisi luar layar (-150%) */
+        transform: translate(-150%, -50%) scaleY(1.4);
+        opacity: 0;
+    }
+    100% {
+        /* Kembali ke posisi tengah semula */
+        transform: translate(-50%, -50%) scaleY(1.4);
+        opacity: 1;
+    }
+}
+
+/* Update Animasi BOTTLE (Tetap menjaga posisi tengah dan rotasi -15deg) */
+@keyframes slideFromRight {
+    0% {
+        /* Gabungkan posisi tengah dengan posisi luar layar dan rotasi */
+        transform: translate(150%, -50%) rotate(-15deg);
+        opacity: 0;
+    }
+    100% {
+        /* Kembali ke posisi tengah dan rotasi semula */
+        transform: translate(-50%, -50%) rotate(-15deg);
+        opacity: 1;
+    }
+}
+
+/* Tambahkan ini agar saat animasi selesai, elemen tidak loncat */
+.animate-left {
+    animation: slideFromLeft 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-right {
+    animation: slideFromRight 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animate-orange {
+    animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Floating Elements */
+.float-orange {
+    position: absolute;
+    transform: scale(0);
+    z-index: 2;
+    opacity: 0;
+
+}
+
+.orange-1 { top: 17%; left: 8%; width: 210px; }
+.orange-2 { top: 15%; right: 10%; width: 230px; }
+.orange-3 { bottom: 10%; right: 20%; width: 230px; }
+.orange-4 { top: 15%; left: 5%; width: 300px; }
+.orange-5 { top: 15%; left: 15%; width: 200px; }
+.orange-6 { top: 10%; right: 15%; width: 230px; }
+
+/* Info Section */
+.hero-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* Tetap sesuai keinginanmu */
+    z-index: 5;
+    position: relative; /* Penting sebagai patokan .price-tag */
+    width: 100%;
+}
+
+.text-group {
+    max-width: 300px;
+    color: white;
+}
+
+.text-group h2 { font-size: 24px; }
+.text-group h4 { font-weight: 300; margin-bottom: 10px; }
+.text-group p { font-size: 12px; margin-bottom: 20px; line-height: 1.5; }
+
+.shop-now {
+    background: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.price-tag {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    z-index: 99;
+    /* Gunakan absolute agar tidak mendorong text-group atau slider-controller */
+    position: relative;
+    left: 50%;
+    bottom: 0; /* Menyejajarkan dengan bagian bawah container */
+    transform: translateX(-50%);
+    
+    margin: 0; 
+}
+
+
+.slider-controls button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    margin-left: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    background: white;
+    color: black;
+    transition: 0.3s;
+}
+
+/* button terakhir diklik */
+.slider-controls button.active {
+    background: black;
+    color: white;
+}
+
+.prev { background: white; color: black; }
+.next { background: black; color: white; }
+
+
+
+/* Container Utama Produk */
+.product-section {
+    background-color: white;
+    padding: 60px 5%;
+}
+
+.product-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header: Judul & Search */
+.product-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.title-underline {
+    font-size: 24px;
+    font-weight: 800;
+    position: relative;
+    display: inline-block;
+}
+
+.title-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 60%;
+    height: 4px;
+    background-color: #0056b3; /* Warna biru garis bawah */
+}
+
+/* Search Bar */
+.search-box {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.search-box input {
+    padding: 8px 15px;
+    border: none;
+    outline: none;
+    width: 200px;
+}
+
+.search-box button {
+    background: black;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+/* Grid Layout */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 kolom */
+    gap: 30px;
+}
+
+/* Styling Kartu */
+/* Styling Kartu */
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Shadow lebih halus */
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column; /* Memastikan isi kartu berurutan ke bawah */
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+}
+
+.card-image {
+    width: 100%;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; 
+    position: relative;
+    background-color: #eee; /* Tambahkan ini untuk tes: jika kotak abu-abu muncul tapi foto tidak, berarti masalahnya di PATH gambar */
+}
+
+.card-image img {
+    /* Gunakan min-width/height agar gambar dipaksa memenuhi area */
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover; 
+    display: block;
+}
+
+/* Efek zoom saat hover (opsional) */
+
+
+.card-body {
+    padding: 15px;
+    background: white; /* Menjamin area teks bersih dari warna background gambar */
+    position: relative;
+    z-index: 2;
+}
+
+.vol {
+    font-size: 10px;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.name {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    color: #f44336;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.btn-beli {
+    background-color: #8bc34a;
+    color: white;
+    border: none;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Container Header */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #eee; /* Garis tipis pembatas */
+    padding-bottom: 10px;
+}
+
+/* Judul dengan Garis Bawah Biru */
+.section-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.section-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: -11px; /* Menempel pada border-bottom header */
+    left: 0;
+    width: 80px; /* Panjang garis biru */
+    height: 4px;
+    background-color: #0056b3; /* Warna biru sesuai gambar */
+}
+
+/* Search Box Styling */
+.search-box {
+    display: flex;
+    border: 1px solid #000;
+    border-radius: 4px;
+    overflow: hidden;
+    height: 35px;
+}
+
+.search-box input {
+    border: none;
+    padding: 0 10px;
+    outline: none;
+    width: 200px;
+}
+
+.search-box button {
+    background: #000;
+    border: none;
+    padding: 0 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Container Utama Section */
+.about-section {
+    background-color: white;
+    padding: 60px 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Menengah kan section secara vertikal jika perlu */
+}
+
+.about-container {
+    background-color: #0020ac;
+    width: 100%;
+    max-width: 1300px;
+    height: 500px;
+    border-radius: 20px;
+    padding: 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    color: white;
+    
+    /* Tambahkan ini agar isi container (about-content) bisa center */
+    display: flex;
+    align-items: center; 
+}
+/* Tata Letak Konten */
+.about-content {
+    display: flex;
+    align-items: center; /* Center vertikal */
+    justify-content: center; /* Center horizontal */
+    gap: 40px;
+    width: 100%;
+    height: 100%; /* Mengambil tinggi penuh container biru */
+}
+
+/* Pengaturan Teks */
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    font-family: 'Poppins', sans-serif;
+}
+
+@keyframes flipUp {
+    0% {
+        transform: perspective(1000px) rotateX(-90deg);
+        opacity: 0;
+    }
+    100% {
+        transform: perspective(1000px) rotateX(0deg);
+        opacity: 1;
+    }
+}
+
+.animate-flip {
+    display: block; /* Penting agar transformasi bekerja */
+    animation: flipUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    transform-origin: bottom; 
+    backface-visibility: hidden;
+}
+
+/* Sembunyikan elemen sebelum animasi dimulai agar tidak kedip */
+.text-group h2, .text-group h4, .text-group p, .shop-now {
+    opacity: 0;
+}
+/* Tambahkan sedikit transisi halus untuk teks kelompok */
+.text-group h2, .text-group h4 {
+    backface-visibility: hidden; /* Menghilangkan glitch saat berputar */
+}
+
+.about-text p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+/* Pengaturan Gambar */
+.about-text {
+    flex: 1;
+}
+
+/* Pengaturan Gambar agar Center dan Full */
+.about-image {
+    flex: 1;
+    display: flex;
+    justify-content: center; /* Gambar ke tengah kolomnya */
+    align-items: center;     /* Gambar ke tengah kolomnya secara vertikal */
+    height: 100%;
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 550px;
+    max-height: 100%; /* Mencegah gambar lebih tinggi dari container */
+    border-radius: 15px;
+    
+    /* UBAH DARI cover KE contain AGAR TIDAK TERPOTONG */
+    object-fit: contain; 
+    
+    background-color: white;
+    display: block;
+}
+
+/* Benefits Section Layout */
+.benefits-section {
+    padding: 50px 10%;
+
+}
+
+.benefits-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 50px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.benefits-text {
+    height: 500px;
+    flex: 1;
+}
+
+.sub-title {
+    color: #8bc34a; /* Warna hijau muda */
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.benefits-text h3 {
+    font-size: 30px;
+    margin: 15px 0 40px;
+    line-height: 1.4;
+    color: #000;
+}
+
+/* Benefit Items (Icon + Text) */
+.benefit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.icon-box {
+    background-color: #8bc34a;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; /* Membuat lingkaran sempurna */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
+.item-desc h4 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.item-desc p {
+    font-size: 20px;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* Benefits Image */
+.benefits-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 130px;
+
+    
+}
+
+.benefits-image img {
+    
+    width: 500px;
+    border-radius: 25px; /* Sudut sangat membulat sesuai gambar */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+
+
+
