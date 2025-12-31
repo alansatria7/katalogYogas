@@ -14,7 +14,7 @@
         <a href="/product">Product</a>
     </li>
             <li class="nav-item {{ Request::is('about') ? 'active' : '' }}">
-                <a href="#">About</a>
+                <a href="/about">About</a>
             </li>
         </ul>
     </div>

@@ -41,21 +41,42 @@ public function show($id)
     return view('home', compact('products'));
 }
 
+public function search(Request $request)
+{
+    // Mengambil keyword dari input 'search'
+    $search = $request->input('search');
+
+    // Query ke database
+    $products = Product::when($search, function ($query, $search) {
+        return $query->where('nama', 'like', '%' . $search . '%');
+    })->get();
+
+    return view('product', compact('products'));
+}
+
 
 public function allproduct(Request $request)
 {
     $limit = 12;
+    // Jika user refresh ke URL utama (tanpa ?search=...), ini akan null
+    $search = $request->input('search'); 
+
+    $query = \App\Models\Product::query();
+
+    if ($search) {
+        $query->where('nama', 'like', '%' . $search . '%');
+    }
+
+    $query->orderBy('id', 'asc');
+
+    $total = $query->count();
+    $pages = ceil($total / $limit);
+    
     $page = $request->get('page', 1);
     $offset = ($page - 1) * $limit;
+    $products = $query->skip($offset)->take($limit)->get();
 
-    // Ambil total produk untuk menghitung jumlah halaman
-    $total = \App\Models\Product::count();
-    $pages = ceil($total / $limit);
-
-    // Ambil data produk spesifik halaman tersebut
-    $products = \App\Models\Product::skip($offset)->take($limit)->get();
-
-    return view('product', compact('products', 'pages', 'page'));
+    return view('product', compact('products', 'pages', 'page', 'search'));
 }
 
 // Menampilkan halaman Home dengan data Botol Kaca
